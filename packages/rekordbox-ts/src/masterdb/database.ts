@@ -2361,7 +2361,7 @@ export class MasterDatabase {
           THEN 1 ELSE 0 END), 0) AS analyzed,
         COALESCE(SUM(CASE WHEN COALESCE(c."BPM", 0) <= 0 THEN 1 ELSE 0 END), 0)
           AS missingBpm,
-        COALESCE(SUM(CASE WHEN c."KeyID" IS NULL OR c."KeyID" = ''
+        COALESCE(SUM(CASE WHEN c."KeyID" IS NULL OR c."KeyID" IN ('', '0')
           THEN 1 ELSE 0 END), 0) AS missingKey
        FROM "djmdContent" c WHERE ${contentActive}`,
     )[0];
