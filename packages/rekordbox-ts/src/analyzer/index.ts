@@ -1720,7 +1720,14 @@ function validateAnalysisFiles(outputDirectory: string, audioPath?: string): voi
     const path = paths[type];
     if (!path) throw new Error(`Rekordbox analyzer did not produce ANLZ0000.${type}`);
     const file = AnlzFile.parseFile(path);
-    if (audioPath && file.has("PPTH") && file.get("PPTH") !== analyzerTrackPath(audioPath)) {
+    if (!audioPath || !file.has("PPTH")) continue;
+    const stored = file.get("PPTH");
+    // The Rust analyzer canonicalizes its input through the OS. On macOS that
+    // can return a decomposed basename even when Node preserved the input spelling.
+    if (
+      stored !== analyzerTrackPath(audioPath) &&
+      stored !== analyzerTrackPath(realpathSync.native(audioPath))
+    ) {
       throw new Error(
         `Rekordbox analyzer PPTH path does not match '${basename(audioPath)}' in ANLZ0000.${type}`,
       );
