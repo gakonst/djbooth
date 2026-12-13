@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Agentic DJ workflow for acquisition, analysis, stems, library management, and Rekordbox-compatible exports",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "native:diagnostics": "pnpm --filter @gakonst/djbooth-apple diagnostics",
     "native:link": "pnpm --filter @gakonst/djbooth-apple run link",

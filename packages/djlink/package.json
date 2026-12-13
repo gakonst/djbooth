@@ -2,7 +2,7 @@
   "name": "@gakonst/djlink",
   "version": "0.1.0",
   "description": "Typed djbooth.ai bridge to the native Pro DJ Link server",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Georgios Konstantopoulos",
   "repository": {
     "type": "git",
